@@ -7,7 +7,7 @@ venv/
 .venv/
 
 # Database files
-data/*.db
+#data/*.db
 data/*.sqlite
 data/*.sqlite3
 
