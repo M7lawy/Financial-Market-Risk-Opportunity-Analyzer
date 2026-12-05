@@ -1,7 +1,11 @@
 import time
 import yfinance as yf
 import pandas as pd
-from db import get_connection, init_db
+
+try:
+    from src.db import get_connection, init_db
+except ImportError:
+    from db import get_connection, init_db
 
 TICKERS = [
     "SPY", "QQQ", "^VIX", "GLD", "AAPL",

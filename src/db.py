@@ -1,11 +1,13 @@
-import os
+from pathlib import Path
 import sqlite3
 
-DB_PATH = os.path.join("data", "market_data.db")
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+DB_PATH = str(DATA_DIR / "market_data.db")
 
 
 def get_connection():
-    os.makedirs("data", exist_ok=True)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     return sqlite3.connect(DB_PATH)
 
 
